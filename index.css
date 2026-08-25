@@ -51,3 +51,20 @@ p {
 .post-img {
   width: 100%;
 }
+
+.react-section {
+  padding: 10px;
+}
+
+.icon {
+  width: 35px;
+  margin: 0 10px 8px 0px;
+}
+
+.comment {
+  margin-top: 8px;
+}
+
+span {
+  font-weight: normal;
+}
