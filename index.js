@@ -30,8 +30,11 @@ const posts = [
 ];
 
 const postEl = document.getElementById("post-el");
-for (let i = 0; i < posts.length; i++) {
-  postEl.innerHTML += `
+
+function renderPosts() {
+  postEl.innerHTML = ``;
+  for (let i = 0; i < posts.length; i++) {
+    postEl.innerHTML += `
   <div class="info-section">
             <img
               src="${posts[i].avatar}"
@@ -45,9 +48,10 @@ for (let i = 0; i < posts.length; i++) {
           <img
             class="post-img"
             src="${posts[i].post}"
+            id="post-el"
           />
           <div class="react-section">
-            <img class="icon" src="images/icon-heart.png" alt="Like icon" />
+            <img id="like-icon${i}" class="icon" src="images/icon-heart.png" alt="Like icon"/>
             <img
               class="icon"
               src="images/icon-comment.png"
@@ -60,4 +64,28 @@ for (let i = 0; i < posts.length; i++) {
             </h1>
           </div>
 `;
+  }
 }
+
+renderPosts();
+
+const likeIcon0 = document.getElementById("like-icon0");
+const likeIcon1 = document.getElementById("like-icon1");
+const likeIcon2 = document.getElementById("like-icon2");
+
+function like(index) {
+  posts[index].likes++;
+  renderPosts();
+}
+
+likeIcon0.addEventListener("click", () => {
+  like(0);
+});
+
+likeIcon1.addEventListener("click", () => {
+  like(1);
+});
+
+likeIcon2.addEventListener("click", () => {
+  like(2);
+});
