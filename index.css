@@ -59,6 +59,11 @@ p {
 .icon {
   width: 35px;
   margin: 0 10px 8px 0px;
+  cursor: pointer;
+}
+
+.icon:hover {
+  opacity: 50%;
 }
 
 .comment {
