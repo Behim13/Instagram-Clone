@@ -48,7 +48,7 @@ function renderPosts() {
           <img
             class="post-img"
             src="${posts[i].post}"
-            id="post-el"
+            id="post${i}"
           />
           <div class="react-section">
             <img id="like-icon${i}" class="icon" src="images/icon-heart.png" alt="Like icon"/>
@@ -73,10 +73,21 @@ const likeIcon0 = document.getElementById("like-icon0");
 const likeIcon1 = document.getElementById("like-icon1");
 const likeIcon2 = document.getElementById("like-icon2");
 
-function like(index) {
-  posts[index].likes++;
-  renderLikes(index);
-}
+const post0 = document.getElementById("post0");
+const post1 = document.getElementById("post1");
+const post2 = document.getElementById("post2");
+
+post0.addEventListener("dblclick", () => {
+  like(0);
+});
+
+post1.addEventListener("dblclick", () => {
+  like(1);
+});
+
+post2.addEventListener("dblclick", () => {
+  like(2);
+});
 
 likeIcon0.addEventListener("click", () => {
   like(0);
@@ -89,6 +100,18 @@ likeIcon1.addEventListener("click", () => {
 likeIcon2.addEventListener("click", () => {
   like(2);
 });
+
+function like(index) {
+  posts[index].likes++;
+  renderLikes(index);
+  if (index === 0) {
+    likeIcon0.setAttribute("src", "images/red-heart.png");
+  } else if (index === 1) {
+    likeIcon1.setAttribute("src", "images/red-heart.png");
+  } else {
+    likeIcon2.setAttribute("src", "images/red-heart.png");
+  }
+}
 
 function renderLikes(index) {
   document.getElementById(`like${index}`).textContent =
