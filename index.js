@@ -30,20 +30,21 @@ const posts = [
 ];
 
 const postEl = document.getElementById("post-el");
-postEl.innerHTML = `
+for (let i = 0; i < posts.length; i++) {
+  postEl.innerHTML += `
   <div class="info-section">
             <img
-              src="${posts[0].avatar}"
+              src="${posts[i].avatar}"
               class="profile-img"
             />
             <div class="info-section-text">
-              <h1>${posts[0].name}</h1>
-              <p>${posts[0].location}</p>
+              <h1>${posts[i].name}</h1>
+              <p>${posts[i].location}</p>
             </div>
           </div>
           <img
             class="post-img"
-            src="${posts[0].post}"
+            src="${posts[i].post}"
           />
           <div class="react-section">
             <img class="icon" src="images/icon-heart.png" alt="Like icon" />
@@ -53,9 +54,10 @@ postEl.innerHTML = `
               alt="Comment icon"
             />
             <img class="icon" src="images/icon-dm.png" alt="Share icon" />
-            <h1>${posts[0].likes} likes</h1>
+            <h1>${posts[i].likes} likes</h1>
             <h1 class="comment">
-              vincey1853 <span>${posts[0].comment}</span>
+              vincey1853 <span>${posts[i].comment}</span>
             </h1>
           </div>
 `;
+}
