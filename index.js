@@ -28,3 +28,34 @@ const posts = [
     likes: 152,
   },
 ];
+
+const postEl = document.getElementById("post-el");
+postEl.innerHTML = `
+  <div class="info-section">
+            <img
+              src="${posts[0].avatar}"
+              class="profile-img"
+            />
+            <div class="info-section-text">
+              <h1>${posts[0].name}</h1>
+              <p>${posts[0].location}</p>
+            </div>
+          </div>
+          <img
+            class="post-img"
+            src="${posts[0].post}"
+          />
+          <div class="react-section">
+            <img class="icon" src="images/icon-heart.png" alt="Like icon" />
+            <img
+              class="icon"
+              src="images/icon-comment.png"
+              alt="Comment icon"
+            />
+            <img class="icon" src="images/icon-dm.png" alt="Share icon" />
+            <h1>${posts[0].likes} likes</h1>
+            <h1 class="comment">
+              vincey1853 <span>${posts[0].comment}</span>
+            </h1>
+          </div>
+`;
