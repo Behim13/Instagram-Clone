@@ -58,7 +58,7 @@ function renderPosts() {
               alt="Comment icon"
             />
             <img class="icon" src="images/icon-dm.png" alt="Share icon" />
-            <h1>${posts[i].likes} likes</h1>
+            <h1 id="like${i}">${posts[i].likes} likes</h1>
             <h1 class="comment">
               vincey1853 <span>${posts[i].comment}</span>
             </h1>
@@ -75,7 +75,7 @@ const likeIcon2 = document.getElementById("like-icon2");
 
 function like(index) {
   posts[index].likes++;
-  renderPosts();
+  renderLikes(index);
 }
 
 likeIcon0.addEventListener("click", () => {
@@ -89,3 +89,8 @@ likeIcon1.addEventListener("click", () => {
 likeIcon2.addEventListener("click", () => {
   like(2);
 });
+
+function renderLikes(index) {
+  document.getElementById(`like${index}`).textContent =
+    `${posts[index].likes} likes`;
+}
